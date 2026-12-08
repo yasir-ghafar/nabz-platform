@@ -1,21 +1,31 @@
-const express = require('express');
-import { config } from 'dotenv'; 
+import express from "express";
+import { config } from "dotenv" 
 
-import { connectDB, disconnectDB } from './config/db.js';
+import { connectDB, disconnectDB } from "./config/db.js";
+
+
+// import Routes
+import authRoutes from "./routes/authRoutes.js";
+
 
 config();
 
 const app = express();
 
+// Body Parsing middlewares
+app.use(express.json());
+app.use(express.urlencoded({extended: true}));
 
 app.get("/hello", (req, res) => {
     res.json({
-        message: "Server Says Hi"
+        message: "Nabz Server Says Hi"
     })
 });
 
+app.use("/auth", authRoutes);
+
 const PORT = 5001;
-app.listen(PORT, () => {
+const server = app.listen(PORT, () => {
     console.log(`Server running on PORT ${PORT}`);
 });
 
