@@ -21,4 +21,51 @@ model User {
   password String
 
   createdAt DateTime @default(now())
+
+  donorProfile UserProfile?
+  @@map("users")
+}
+
+enum BloodType {
+  A_POS   @map("A+")
+  A_NEG   @map("A-")
+  B_POS   @map("B+")
+  B_NEG   @map("B-")
+  AB_POS  @map("AB+")
+  AB_NEG  @map("AB-")
+  O_POS   @map("O+")
+  O_NEG   @map("O-")
+
+  @@map("blood_type")
+}
+
+enum VerificationStatus {
+  PENDING
+  ID_CHECKED
+  REJECTED
+  @@map("verification_status")
+}
+
+
+model UserProfile {
+  userId                  String              @id
+  bloodType           String
+  area                String
+  city                String
+  latitude            Float?
+  longitude           Float?
+  phonePublic         String
+  verificationStatus  VerificationStatus
+  lastDonatedAt       DateTime?           @map("last_donated_at") @db.Timestamptz(6)
+  isAvailable         Boolean             @default(true) @map("is_available")
+  donationCount       Int
+  medicalNotes        String?
+  updatedAt           String
+
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([city, area])
+  @@index([bloodType, isAvailable])
+  @@map("donor_profiles")
 }
