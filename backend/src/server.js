@@ -6,6 +6,7 @@ import { connectDB, disconnectDB } from "./config/db.js";
 
 // import Routes
 import authRoutes from "./routes/authRoutes.js";
+import profileRoutes from "./routes/userProfileRoutes.js";
 
 
 config();
@@ -23,6 +24,7 @@ app.get("/hello", (req, res) => {
 });
 
 app.use("/auth", authRoutes);
+app.use("/profile", profileRoutes);
 
 const PORT = 5001;
 const server = app.listen(PORT, () => {
