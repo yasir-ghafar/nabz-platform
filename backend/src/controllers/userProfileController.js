@@ -8,6 +8,11 @@ const createProfile = async (req, res) => {
     .json({message: "User Profile Controller says Hi!"});
 }
 
+const getProfile = async (req, res) => {
+
+}
+
+
 
 export {
     createProfile
