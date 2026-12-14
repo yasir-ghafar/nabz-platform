@@ -23,6 +23,7 @@ const register = async (req, res) => {
         res
         .status(400)
         .json({error: "User already exists with this Email"})
+        return;
     };
 
     const numberExists = await prisma.user.findUnique({
@@ -33,6 +34,7 @@ const register = async (req, res) => {
         res
         .status(400)
         .json({error: "User already exists with this Phone Number"})
+        return;
     }
 
 
@@ -81,6 +83,7 @@ const login = async (req, res) => {
         res
         .status(401)
         .json({error: "Invalid Phone Number or Password"});
+        return;
     }
 
     // verify password
@@ -90,6 +93,7 @@ const login = async (req, res) => {
         res
         .status(401)
         .json({error: "Invalid Phone Number or Password"})
+        return;
     }
 
     // generate JWT token
@@ -112,6 +116,11 @@ const login = async (req, res) => {
 }
 
 const logout = async (req, res) => {
+    res.cookie("jwt", "", {
+        httpOnly: true,
+        expires: new Date(0)
+    });
+
     res
     .status(200)
     .json({
