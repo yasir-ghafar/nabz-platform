@@ -1,8 +1,7 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router'
-
-const ADMIN_EMAIL = 'admin@admin.com'
-const ADMIN_PASSWORD = 'admin'
+import { Navigate, useNavigate } from 'react-router'
+import { api, errorMessage } from '../api.js'
+import { getToken, setSession } from '../session.js'
 
 function Login() {
   const navigate = useNavigate()
@@ -10,20 +9,27 @@ function Login() {
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
+  const [submitting, setSubmitting] = useState(false)
 
-  function handleSubmit(event) {
+  if (getToken()) return <Navigate to="/home" replace />
+
+  async function handleSubmit(event) {
     event.preventDefault()
-
-    const emailMatches = email.trim() === ADMIN_EMAIL
-    const passwordMatches = password === ADMIN_PASSWORD
-
-    if (!emailMatches || !passwordMatches) {
-      setError('Invalid email or password.')
-      return
-    }
-
     setError('')
-    navigate('/home')
+    setSubmitting(true)
+
+    try {
+      const result = await api('/admin/login', {
+        method: 'POST',
+        body: { email: email.trim(), password },
+      })
+      setSession({ token: result.token, user: result.data.user })
+      navigate('/home')
+    } catch (err) {
+      setError(errorMessage(err))
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -35,16 +41,15 @@ function Login() {
         <h1 className="text-center text-3xl font-semibold tracking-tight text-crimson">
           Nabz
         </h1>
+        <p className="mt-2 text-center text-sm text-muted">Sign in to the CMS</p>
 
         <div className="mt-8 space-y-5">
           <label className="block">
-            <span className="mb-1.5 block text-sm font-medium text-ink">
-              Email
-            </span>
+            <span className="mb-1.5 block text-sm font-medium text-ink">Email</span>
             <input
               type="email"
               name="email"
-              autoComplete="email"
+              autoComplete="username"
               required
               value={email}
               onChange={(event) => {
@@ -56,9 +61,7 @@ function Login() {
           </label>
 
           <label className="block">
-            <span className="mb-1.5 block text-sm font-medium text-ink">
-              Password
-            </span>
+            <span className="mb-1.5 block text-sm font-medium text-ink">Password</span>
             <input
               type={showPassword ? 'text' : 'password'}
               name="password"
@@ -92,9 +95,10 @@ function Login() {
 
         <button
           type="submit"
-          className="mt-8 w-full rounded-lg bg-crimson px-4 py-2.5 text-sm font-medium text-surface transition hover:bg-crimson-dark"
+          disabled={submitting}
+          className="mt-8 w-full rounded-lg bg-crimson px-4 py-2.5 text-sm font-medium text-surface transition hover:bg-crimson-dark disabled:cursor-not-allowed disabled:opacity-60"
         >
-          Sign in
+          {submitting ? 'Signing in…' : 'Sign in'}
         </button>
       </form>
     </main>
