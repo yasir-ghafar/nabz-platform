@@ -1,6 +1,30 @@
 import jwt from "jsonwebtoken";
 import { prisma } from "../config/db.js";
 
+const cmsEmail = () => (process.env.CMS_EMAIL || "admin@admin.com").trim().toLowerCase();
+
+const cmsPassword = () => process.env.CMS_PASSWORD || "admin";
+
+const adminEmails = () => {
+    return (process.env.ADMIN_EMAILS || "")
+        .split(",")
+        .map((email) => email.trim().toLowerCase())
+        .filter(Boolean);
+};
+
+const authenticateCms = (email, password) => {
+    const normalized = typeof email === "string" ? email.trim().toLowerCase() : "";
+    if (!normalized || normalized !== cmsEmail()) return null;
+    if (typeof password !== "string" || password !== cmsPassword()) return null;
+    return { id: "cms", name: "Nabz Admin", email: normalized };
+};
+
+const isAdminEmail = (email) => {
+    const normalized = typeof email === "string" ? email.trim().toLowerCase() : "";
+    if (!normalized) return false;
+    return normalized === cmsEmail() || adminEmails().includes(normalized);
+};
+
 const readToken = (req) => {
     const header = req.headers.authorization;
     if (typeof header === "string" && header.startsWith("Bearer ")) {
@@ -36,7 +60,24 @@ const protect = async (req, res, next) => {
         return;
     }
 
-    if (!decoded || typeof decoded.id !== "string") {
+    if (!decoded) {
+        res.status(401).json({ error: "Not authorized" });
+        return;
+    }
+
+    if (decoded.cms === true) {
+        const email = typeof decoded.email === "string" ? decoded.email.trim().toLowerCase() : "";
+        if (!email || email !== cmsEmail()) {
+            res.status(401).json({ error: "Not authorized" });
+            return;
+        }
+
+        req.user = { id: "cms", name: "Nabz Admin", email };
+        next();
+        return;
+    }
+
+    if (typeof decoded.id !== "string") {
         res.status(401).json({ error: "Not authorized" });
         return;
     }
@@ -65,16 +106,8 @@ const protect = async (req, res, next) => {
     }
 };
 
-const adminEmails = () => {
-    return (process.env.ADMIN_EMAILS || "")
-        .split(",")
-        .map((email) => email.trim().toLowerCase())
-        .filter(Boolean);
-};
-
 const requireAdmin = (req, res, next) => {
-    const email = req.user?.email?.toLowerCase();
-    if (!email || !adminEmails().includes(email)) {
+    if (!isAdminEmail(req.user?.email)) {
         res.status(403).json({ error: "Admin access required" });
         return;
     }
@@ -82,4 +115,4 @@ const requireAdmin = (req, res, next) => {
     next();
 };
 
-export { protect, requireAdmin };
+export { protect, requireAdmin, authenticateCms };

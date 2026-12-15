@@ -1,24 +1,33 @@
-import { useState } from 'react'
+import { Navigate, Route, Routes } from 'react-router'
+import CmsLayout from './components/CmsLayout.jsx'
+import { getToken } from './session.js'
+import Login from './pages/Login.jsx'
+import Home from './pages/Home.jsx'
+import Users from './pages/Users.jsx'
+import UserDetail from './pages/UserDetail.jsx'
+import Donors from './pages/Donors.jsx'
+import DonorDetail from './pages/DonorDetail.jsx'
+
+function Private({ children }) {
+  if (!getToken()) return <Navigate to="/" replace />
+  return <CmsLayout>{children}</CmsLayout>
+}
+
+function Fallback() {
+  return <Navigate to={getToken() ? '/home' : '/'} replace />
+}
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <main className="flex min-h-svh flex-col items-center justify-center gap-6 bg-zinc-950 px-6 text-zinc-100">
-      <div className="text-center">
-        <p className="text-sm font-medium tracking-wide text-violet-400">
-          React, Vite, and Tailwind CSS
-        </p>
-        <h1 className="mt-2 text-4xl font-semibold tracking-tight">Frontend</h1>
-      </div>
-      <button
-        type="button"
-        className="rounded-full bg-violet-500 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-violet-400"
-        onClick={() => setCount((count) => count + 1)}
-      >
-        Count is {count}
-      </button>
-    </main>
+    <Routes>
+      <Route path="/" element={<Login />} />
+      <Route path="/home" element={<Private><Home /></Private>} />
+      <Route path="/users" element={<Private><Users /></Private>} />
+      <Route path="/users/:id" element={<Private><UserDetail /></Private>} />
+      <Route path="/donors" element={<Private><Donors /></Private>} />
+      <Route path="/donors/:userId" element={<Private><DonorDetail /></Private>} />
+      <Route path="*" element={<Fallback />} />
+    </Routes>
   )
 }
 

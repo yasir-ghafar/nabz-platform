@@ -1,0 +1,20 @@
+/*
+ * Nabz color scheme, shared with the mobile app (NabzColors).
+ * These tokens are available as Tailwind utilities: bg-crimson, text-ink, border-line, and so on.
+ */
+@theme {
+  --color-crimson: #c81e3a;
+  --color-crimson-dark: #9b1730;
+  --color-wine: #7a1226;
+  --color-rose: #fff1f2;
+  --color-rose-muted: #f8dde1;
+  --color-cream: #fff8f6;
+  --color-surface: #ffffff;
+  --color-ink: #1a1214;
+  --color-muted: #6b5a5e;
+  --color-line: #f0e4e6;
+  --color-gold: #e8a317;
+  --color-success: #0f8a5f;
+  --color-success-soft: #e6f6ef;
+  --color-emergency: #e11d48;
+}
