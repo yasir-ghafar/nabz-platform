@@ -1,6 +1,6 @@
 import express from "express";
 
-import { protect, requireAdmin } from "../middleware/authMiddleware.js";
+import { protect } from "../middleware/authMiddleware.js";
 import {
     getMyDonor,
     upsertMyDonor,
@@ -9,7 +9,6 @@ import {
     deleteMyDonor,
     searchDonors,
     getDonor,
-    updateDonorVerification,
 } from "../controllers/donorController.js";
 
 const router = express.Router();
@@ -23,14 +22,4 @@ router.delete("/me", protect, deleteMyDonor);
 router.get("/", searchDonors);
 router.get("/:userId", getDonor);
 
-const adminDonorRouter = express.Router();
-
-adminDonorRouter.patch(
-    "/donors/:userId/verification",
-    protect,
-    requireAdmin,
-    updateDonorVerification
-);
-
-export { adminDonorRouter };
 export default router;

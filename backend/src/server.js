@@ -7,7 +7,8 @@ import { connectDB, disconnectDB } from "./config/db.js";
 // import Routes
 import authRoutes from "./routes/authRoutes.js";
 import profileRoutes from "./routes/userProfileRoutes.js";
-import donorRoutes, { adminDonorRouter } from "./routes/donorRoutes.js";
+import donorRoutes from "./routes/donorRoutes.js";
+import adminRoutes from "./routes/adminRoutes.js";
 
 
 config();
@@ -27,7 +28,7 @@ app.get("/hello", (req, res) => {
 app.use("/auth", authRoutes);
 app.use("/profile", profileRoutes);
 app.use("/donors", donorRoutes);
-app.use("/admin", adminDonorRouter);
+app.use("/admin", adminRoutes);
 
 const PORT = 5001;
 const server = app.listen(PORT, () => {
