@@ -14,7 +14,7 @@ datasource db {
 
 
 model User {
-  id String @id @default(uuid())
+  id String @id @default(uuid())  @db.Uuid()
   name String
   email String @unique
   phone String @unique
@@ -23,6 +23,7 @@ model User {
   createdAt DateTime @default(now())
 
   donorProfile UserProfile?
+  bloodRequests BloodRequest[]
   @@map("users")
 }
 
@@ -47,8 +48,10 @@ enum VerificationStatus {
 }
 
 
+
+
 model UserProfile {
-  userId                  String              @id
+  userId              String              @id
   bloodType           String
   area                String
   city                String
@@ -68,4 +71,43 @@ model UserProfile {
   @@index([city, area])
   @@index([bloodType, isAvailable])
   @@map("donor_profiles")
+}
+
+
+enum Urgency {
+  critical
+  urgent
+  normal
+
+  @@map("urgency")
+}
+
+enum RequestStatus {
+  open
+  fulfilled
+  cancelled
+  expired
+
+  @@map("request_status")
+}
+
+model BloodRequest {
+  id              String          @id @default(uuid())  @db.Uuid()
+  requestId       String          @map("request_id")
+  patientName     String          @map("patient_name")
+  hospitalName    String          @map("hospital_name")
+  city            String          @default("")
+  latitude        Float?          @db.DoublePrecision
+  longitude       Float?          @db.DoublePrecision
+  bloodType       BloodType       @map("blood_type")
+  units           Int
+  urgency         Urgency         @default(urgent)
+  status          RequestStatus   @default(open)
+  notifyRadiusKm  Float           @default(10) @map("notify_radius_km") @db.DoublePrecision
+  createdAt       DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  requester User  @relation(fields: [requestId], references: [id], onDelete: Cascade)
+
+  @@map("blood_requests")
+
 }

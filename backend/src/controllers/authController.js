@@ -3,13 +3,6 @@ import bcrypt from "bcryptjs";
 import { generateToken } from "../utils/generateTokenHelper.js";
 
 
-
-const hello = async (req, res) => {
-    res
-    .status(200)
-    .json({message: "Auth module says Hi!"});
-}
-
 const register = async (req, res) => {
     console.log(req.body);
     const { name, email, phone, password } = req.body;
