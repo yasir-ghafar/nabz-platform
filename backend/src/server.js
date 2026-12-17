@@ -40,11 +40,6 @@ app.use(express.urlencoded({extended: true}));
 
 app.use(apiLimiter);
 
-app.get("/hello", (req, res) => {
-    res.json({
-        message: "Nabz Server Says Hi"
-    })
-});
 
 app.use("/auth/register", authLimiter);
 app.use("/auth/login", authLimiter);

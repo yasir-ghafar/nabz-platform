@@ -123,4 +123,4 @@ const logout = async (req, res) => {
 }
 
 
-export { hello, register, login, logout }
+export { register, login, logout }
