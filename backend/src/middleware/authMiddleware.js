@@ -90,6 +90,7 @@ const protect = async (req, res, next) => {
                 name: true,
                 email: true,
                 phone: true,
+                userType: true
             },
         });
 
@@ -106,8 +107,11 @@ const protect = async (req, res, next) => {
     }
 };
 
+const isAdmin = (user) => isAdminEmail(user?.userType === "admin");
+
 const requireAdmin = (req, res, next) => {
-    if (!isAdminEmail(req.user?.email)) {
+    console.log(req.user)
+    if (!isAdmin) {
         res.status(403).json({ error: "Admin access required" });
         return;
     }
@@ -115,4 +119,4 @@ const requireAdmin = (req, res, next) => {
     next();
 };
 
-export { protect, requireAdmin, authenticateCms };
+export { protect, requireAdmin, authenticateCms, isAdmin };

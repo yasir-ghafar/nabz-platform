@@ -10,6 +10,7 @@ import authRoutes from "./routes/authRoutes.js";
 import profileRoutes from "./routes/userProfileRoutes.js";
 import donorRoutes from "./routes/donorRoutes.js";
 import adminRoutes from "./routes/adminRoutes.js";
+import bloodBankRoutes from "./routes/bloodBankRoute.js";
 
 
 config();
@@ -49,6 +50,7 @@ app.use("/auth", authRoutes);
 app.use("/profile", profileRoutes);
 app.use("/donors", donorRoutes);
 app.use("/admin", adminRoutes);
+app.use("/blood-banks", bloodBankRoutes);
 
 const PORT = 5001;
 const server = app.listen(PORT, () => {
