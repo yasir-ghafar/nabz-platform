@@ -13,12 +13,20 @@ datasource db {
 }
 
 
+enum UserType {
+  admin
+  user
+
+  @@map("user_type")
+}
+
 model User {
   id String @id @default(uuid())  @db.Uuid()
   name String
   email String @unique
   phone String @unique
   password String
+  userType UserType @default(user) @map("user_type")
 
   createdAt DateTime @default(now())
 
@@ -110,4 +118,20 @@ model BloodRequest {
 
   @@map("blood_requests")
 
+}
+
+model BloodBank {
+  id        String    @id @default(uuid()) @db.Uuid()
+  name      String
+  area      String
+  city      String
+  latitude  Float?    @db.DoublePrecision
+  longitude Float?    @db.DoublePrecision
+  opensAt   DateTime? @map("opens_at") @db.Time(6)
+  closesAt  DateTime? @map("closes_at") @db.Time(6)
+  is24h     Boolean   @default(false) @map("is_24h")
+  isActive  Boolean   @default(true) @map("is_active")
+
+  @@index([city, area])
+  @@map("blood_banks")
 }

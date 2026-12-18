@@ -3,12 +3,24 @@
 import "dotenv/config";
 import { defineConfig } from "prisma/config";
 
+/** Neon pooler URLs are for app traffic; Prisma Migrate needs a direct connection. */
+function migrateDatabaseUrl(): string | undefined {
+  const direct = process.env["DIRECT_URL"];
+  if (direct) return direct;
+  const pooled = process.env["DATABASE_URL"];
+  if (pooled?.includes("-pooler")) {
+    return pooled.replace("-pooler", "");
+  }
+  return pooled;
+}
+
 export default defineConfig({
   schema: "prisma/schema.prisma",
   migrations: {
     path: "prisma/migrations",
+    seed: "node prisma/seed.js",
   },
   datasource: {
-    url: process.env["DATABASE_URL"],
+    url: migrateDatabaseUrl(),
   },
 });
