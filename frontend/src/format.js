@@ -21,3 +21,11 @@ export function formatDateTime(value) {
     minute: '2-digit',
   })
 }
+
+export function formatTime(value) {
+  if (!value) return '—'
+  const match = String(value).match(/^(\d{2}):(\d{2})/)
+  if (!match) return String(value)
+  const date = new Date(1970, 0, 1, Number(match[1]), Number(match[2]))
+  return date.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })
+}

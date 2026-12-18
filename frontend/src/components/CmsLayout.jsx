@@ -39,6 +39,9 @@ export default function CmsLayout({ children }) {
           <NavLink to="/donors" className={itemClass}>
             Donor profiles
           </NavLink>
+          <NavLink to="/blood-banks" className={itemClass}>
+            Blood banks
+          </NavLink>
         </nav>
 
         <div className="mt-auto hidden border-t border-line px-5 py-5 md:block">
