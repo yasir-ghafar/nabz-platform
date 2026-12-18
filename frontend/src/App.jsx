@@ -7,6 +7,8 @@ import Users from './pages/Users.jsx'
 import UserDetail from './pages/UserDetail.jsx'
 import Donors from './pages/Donors.jsx'
 import DonorDetail from './pages/DonorDetail.jsx'
+import BloodBanks from './pages/BloodBanks.jsx'
+import BloodBankDetail from './pages/BloodBankDetail.jsx'
 
 function Private({ children }) {
   if (!getToken()) return <Navigate to="/" replace />
@@ -26,6 +28,8 @@ function App() {
       <Route path="/users/:id" element={<Private><UserDetail /></Private>} />
       <Route path="/donors" element={<Private><Donors /></Private>} />
       <Route path="/donors/:userId" element={<Private><DonorDetail /></Private>} />
+      <Route path="/blood-banks" element={<Private><BloodBanks /></Private>} />
+      <Route path="/blood-banks/:id" element={<Private><BloodBankDetail /></Private>} />
       <Route path="*" element={<Fallback />} />
     </Routes>
   )

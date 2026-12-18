@@ -39,3 +39,19 @@ export function BloodType({ type }) {
     </span>
   )
 }
+
+export function ActivePill({ active }) {
+  if (active) {
+    return (
+      <span className="inline-flex rounded-full bg-success-soft px-2.5 py-0.5 text-xs font-medium text-success">
+        Active
+      </span>
+    )
+  }
+
+  return (
+    <span className="inline-flex rounded-full bg-line px-2.5 py-0.5 text-xs font-medium text-muted">
+      Inactive
+    </span>
+  )
+}
